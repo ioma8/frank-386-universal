@@ -1169,8 +1169,12 @@ PC *pc_new(SimpleFBDrawFunc *redraw, void (*poll)(void *), void *redraw_data,
 	pc->vga_mem_size = conf->vga_mem_size > 0 ? conf->vga_mem_size : 256u << 10;
 	pc->vga_mem = pcmalloc(pc->vga_mem_size);
 #else
-	/* The RP2350 scanout drivers use a fixed 256 KB live framebuffer. */
-	pc->vga_mem_size = 256u << 10;
+	/* gfx_buffer is always 256 KB — always use exactly that, ignoring
+	 * whatever vga_mem the config says.  This ensures Wolf3D's three video
+	 * pages (dword offsets 0 / 16640 / 33280, up to byte 133120) are never
+	 * dropped.  Old SD-card configs with vga_mem=128K would otherwise leave
+	 * the third page zeroed (black) due to the size check in vga_mem_write. */
+	pc->vga_mem_size = 256u << 10;   /* fixed: gfx_buffer is always 256 KB */
 	pc->vga_mem = gfx_buffer;
 #endif
 	memset(pc->vga_mem, 0, pc->vga_mem_size);

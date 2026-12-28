@@ -73,6 +73,11 @@ export PICO_SDK_PATH=/path/to/pico-sdk
 See `build.sh` for board and USB options. The default board is M2. This tree
 includes upstream firmware v1.08.
 
+Upstream no longer ships a floppy image. For a firmware boot floppy, use the
+[FreeDOS](https://www.freedos.org/download/) Floppy Edition (`144m/x86BOOT.img`),
+copy it to `386/`, and name it in `config.ini` (`fda=boot.img`). This fork still
+keeps `386/fdd0.img` and the matching `fda=fdd0.img` default.
+
 ### HDMI
 
 HDMI output is real HDMI (not DVI): data islands, AVI and audio InfoFrames, and
